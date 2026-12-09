@@ -34,5 +34,49 @@
     "utilities",
     "productivity",
     "security"
+  ],
+  "screenshots": [
+    {
+      "src": "/screenshots/welcome-ru.webp",
+      "sizes": "1080x1620",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Приветствие"
+    },
+    {
+      "src": "/screenshots/welcome-uz.webp",
+      "sizes": "1080x1620",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Salomlashuv"
+    },
+    {
+      "src": "/screenshots/welcome-qq.webp",
+      "sizes": "1080x1620",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Sálemlesiw"
+    },
+    {
+      "src": "/screenshots/home-ru.webp",
+      "sizes": "1080x1620",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Выбор ситуации"
+    },
+    {
+      "src": "/screenshots/home-uz.webp",
+      "sizes": "1080x1620",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Vaziyatni tanlash"
+    },
+    {
+      "src": "/screenshots/home-qq.webp",
+      "sizes": "1080x1620",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Jaǵdaydı tańlaw"
+    }
   ]
 }
