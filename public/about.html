@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="ru" data-lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F5E9C">
+<title>О приложении — Haqiqat</title>
+<link rel="icon" href="/icon-192.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<style>
+:root{color-scheme:light;--ink:#0F172A;--muted:#475569;--line:#E4E7EC;--bg:#F6F7F9;--card:#FFFFFF;--accent:#0F5E9C;--accent-soft:#E8F1F9;--warn-soft:#FEF0E7}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:720px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) 18px 48px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:18px}
+.back{color:var(--accent);font-weight:600;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.langs{display:flex;background:#EEF0F3;border-radius:10px;padding:3px}
+.langs button{border:0;background:transparent;border-radius:8px;padding:6px 10px;min-height:34px;font-weight:600;font-size:.85em;color:var(--muted);cursor:pointer;font-family:inherit}
+.langs button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.hero{background:#0B1220;color:#F8FAFC;border-radius:18px;padding:22px;margin-bottom:18px}
+.hero h1{font-size:1.7em;line-height:1.2;margin:0 0 8px}
+.hero p{color:#CBD5E1;margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:0 0 14px}
+h2{font-size:1.15em;line-height:1.3;margin:0 0 8px}
+p,li{margin:0 0 8px}
+ul,ol{padding-left:1.25em;margin:0 0 4px}
+.muted{color:var(--muted)}
+.small{font-size:.88em}
+.draft{background:var(--warn-soft);border:1px solid #F9DBAF;border-radius:12px;padding:12px 14px;margin:0 0 14px}
+.todo{background:#FFF7D6;border-radius:4px;padding:0 3px}
+.goals{counter-reset:g;list-style:none;padding:0}
+.goals li{counter-increment:g;position:relative;padding-left:40px;margin-bottom:12px}
+.goals li::before{content:counter(g);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:8px;background:var(--accent-soft);color:var(--accent);font-weight:800;display:flex;align-items:center;justify-content:center}
+.cta{display:flex;justify-content:center;align-items:center;min-height:52px;border-radius:12px;background:var(--accent);color:#fff;font-weight:600;text-decoration:none;margin:18px 0 10px}
+.foot{text-align:center;margin-top:18px}
+.foot a{color:var(--accent);font-weight:600;text-decoration:none;margin:0 10px}
+[data-l]{display:none}
+html[data-lang="ru"] [data-l="ru"],html[data-lang="uz"] [data-l="uz"],html[data-lang="qq"] [data-l="qq"]{display:block}
+@media print{.top,.cta,.foot{display:none}.card{border:0;padding:0}}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <div><a class="back" data-l="ru" data-keep-lang="/" href="/?lang=ru">‹ В приложение</a><a class="back" data-l="uz" data-keep-lang="/" href="/?lang=uz">‹ Ilovaga</a><a class="back" data-l="qq" data-keep-lang="/" href="/?lang=qq">‹ Qosımshaǵa</a></div>
+    <div class="langs" role="group" aria-label="Язык / Til"><button data-set="ru">RU</button><button data-set="uz">UZ</button><button data-set="qq">QQ</button></div>
+  </div>
+  <div data-l="ru">
+<div class="hero">
+  <h1>О приложении Haqiqat</h1>
+  <p>«Haqiqat» значит «правда». Это бесплатное приложение для тех, кто столкнулся с дипфейком или мошенничеством с использованием искусственного интеллекта: оно помогает распознать подделку, понять, какие права нарушены, и защитить их по закону.</p>
+</div>
+
+<div class="card">
+  <h2>Почему появился проект</h2>
+  <p>Нейросети научились подделывать лицо и голос человека так, что отличить подделку на глаз или на слух становится всё труднее. Этим пользуются мошенники:</p>
+  <ul>
+    <li>звонят или присылают голосовое «от родственника» и просят срочно перевести деньги;</li>
+    <li>размещают рекламу казино и «инвестиций» с поддельными видео известных людей;</li>
+    <li>создают поддельные фото и видео с реальными людьми и шантажируют ими;</li>
+    <li>распространяют фейковые новости с «чиновниками» и блогерами;</li>
+    <li>присылают ссылки и файлы, через которые получают доступ к телефону или аккаунту.</li>
+  </ul>
+  <p>Пострадавший часто не знает, подделка ли это, нарушен ли закон, куда обращаться и что писать в заявлении. Haqiqat отвечает на эти вопросы простым языком и по шагам.</p>
+</div>
+
+<div class="card">
+  <h2>Цели проекта</h2>
+  <ol class="goals">
+    <li><b>Помочь быстро распознать подделку.</b> Автоматическая проверка фото, видео и голосовых сообщений и самопроверка по признакам.</li>
+    <li><b>Объяснить права простым языком.</b> Показать, какие нормы законодательства Узбекистана могут быть нарушены в конкретной ситуации.</li>
+    <li><b>Дать понятный план действий.</b> Что сохранить в качестве доказательств, куда обращаться и как составить заявление в ОВД.</li>
+    <li><b>Сделать помощь доступной каждому.</b> Бесплатно, без регистрации, на русском, узбекском и каракалпакском языках, с режимом крупного шрифта.</li>
+    <li><b>Повышать цифровую грамотность.</b> Научить людей замечать признаки подделки и не попадаться на уловки мошенников.</li>
+  </ol>
+</div>
+
+<div class="card">
+  <h2>Что умеет приложение</h2>
+  <p><b>1. Правовая помощь по ситуации.</b> Вы выбираете, что случилось: звонок или голосовое от близкого, видео или фото с вами, реклама с известным человеком, подозрительная новость или странная ссылка. Приложение задаёт несколько вопросов и показывает, какие нарушения возможны, например:</p>
+  <ul>
+    <li>мошенничество — ст. 168 УК РУз;</li>
+    <li>вымогательство (шантаж) — ст. 165 УК РУз;</li>
+    <li>клевета — ст. 139 УК РУз;</li>
+    <li>распространение ложной информации — ст. 202-2 КоАО РУз;</li>
+    <li>незаконная обработка персональных данных, нарушение требования маркировать ИИ-контент, неправомерный доступ к информации.</li>
+  </ul>
+  <p>Затем вы получаете план действий и готовый текст заявления в ОВД, который можно скопировать или скачать.</p>
+  <p><b>2. Автоматическая проверка.</b> Фото, видео (проверяются 3 кадра) и голосовые сообщения анализирует специализированный сервис распознавания дипфейков. Вы видите вероятность подделки и то, на чём основан вывод: какие проверки сработали сильнее всего.</p>
+  <p><b>3. Самопроверка по признакам.</b> Список признаков, по которым можно заподозрить подделку, если автоматическая проверка недоступна.</p>
+</div>
+
+<div class="card">
+  <h2>Как работает автоматическая проверка</h2>
+  <ul>
+    <li>Фото и кадры из видео проверяет сервис Reality Defender. Голос проверяет Reality Defender или Resemble AI — в зависимости от настроек.</li>
+    <li>Результат — это вероятность, а не окончательный вывод. Сервисы могут ошибаться, особенно на сжатых файлах и на языках, на которых они меньше обучены (например, на узбекской речи).</li>
+    <li>Для суда нужна экспертиза. Результат приложения помогает принять решение, но не является доказательством.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>Наши принципы</h2>
+  <ul>
+    <li><b>Приватность.</b> Без регистрации. Ответы и данные заявления остаются в вашем браузере. На проверку уходит только файл, который вы сами выбрали.</li>
+    <li><b>Честность.</b> Мы прямо говорим об ограничениях проверки и не обещаем стопроцентной точности.</li>
+    <li><b>Простота.</b> Короткие вопросы, понятные шаги, никакого юридического жаргона без объяснения.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>Важно</h2>
+  <p>Haqiqat даёт справочную информацию и не заменяет консультацию юриста. Номера статей сверяйте с актуальной редакцией законов на lex.uz.</p>
+  <p><b>Если вам угрожают или нужна срочная помощь — звоните 102.</b> Если на материале ребёнок, не пересылайте его никому и сразу обращайтесь в ОВД.</p>
+</div>
+
+<div class="card">
+  <h2>Об авторе</h2>
+  <p>Проект создан Ибрагимовой Гоззал (г. Нукус) в рамках исследовательской работы об уголовной ответственности, связанной с искусственным интеллектом.</p>
+  <h2 style="margin-top:14px">Планы</h2>
+  <ul>
+    <li>мобильное приложение для Android (Google Play);</li>
+    <li>проверка точности распознавания на узбекской и каракалпакской речи;</li>
+    <li>проверка юридических текстов юристом и переводов — носителями языка.</li>
+  </ul>
+  <h2 style="margin-top:14px">Связаться</h2>
+  <p>Электронная почта: <a href="mailto:e3940887@gmail.com">e3940887@gmail.com</a></p>
+  <p class="muted small">Версия 0.4</p>
+</div>
+
+<a class="cta" data-keep-lang="/" data-start href="/?start=1&amp;lang=ru">Перейти к проблеме</a>
+</div><div data-l="uz">
+<div class="hero">
+  <h1>Haqiqat ilovasi haqida</h1>
+  <p>Bu deepfeyk yoki sun'iy intellekt yordamidagi firibgarlikka duch kelganlar uchun bepul ilova: u soxtalikni aniqlashga, qaysi huquqlar buzilganini tushunishga va ularni qonun bo'yicha himoya qilishga yordam beradi.</p>
+</div>
+
+<div class="card">
+  <h2>Loyiha nima uchun paydo bo'ldi</h2>
+  <p>Neyrotarmoqlar inson yuzi va ovozini shunday soxtalashtirishni o'rgandiki, soxtani ko'z yoki quloq bilan ajratish tobora qiyinlashmoqda. Bundan firibgarlar foydalanadi:</p>
+  <ul>
+    <li>«qarindosh nomidan» qo'ng'iroq qilib yoki ovozli xabar yuborib, zudlik bilan pul o'tkazishni so'raydi;</li>
+    <li>mashhur insonlarning soxta videolari bilan kazino va «investitsiya» reklamasini joylashtiradi;</li>
+    <li>real odamlar ishtirokidagi soxta surat va videolar yaratib, ular bilan shantaj qiladi;</li>
+    <li>«amaldorlar» va blogerlar ishtirokidagi feyk yangiliklarni tarqatadi;</li>
+    <li>havolalar va fayllar yuborib, ular orqali telefon yoki akkauntga kirish huquqini qo'lga kiritadi.</li>
+  </ul>
+  <p>Jabrlanuvchi ko'pincha bu soxtami yoki yo'qmi, qonun buzilganmi, qayerga murojaat qilish va arizaga nima yozishni bilmaydi. Haqiqat bu savollarga sodda tilda va bosqichma-bosqich javob beradi.</p>
+</div>
+
+<div class="card">
+  <h2>Loyiha maqsadlari</h2>
+  <ol class="goals">
+    <li><b>Soxtalikni tez aniqlashga yordam berish.</b> Surat, video va ovozli xabarlarni avtomatik tekshirish hamda belgilar bo'yicha o'z-o'zini tekshirish.</li>
+    <li><b>Huquqlarni sodda tilda tushuntirish.</b> Muayyan vaziyatda O'zbekiston qonunchiligining qaysi normalari buzilishi mumkinligini ko'rsatish.</li>
+    <li><b>Tushunarli harakat rejasini berish.</b> Dalil sifatida nimani saqlash, qayerga murojaat qilish va IIBga arizani qanday tuzish.</li>
+    <li><b>Yordamni hamma uchun ochiq qilish.</b> Bepul, ro'yxatdan o'tmasdan, rus, o'zbek va qoraqalpoq tillarida, yirik shrift rejimi bilan.</li>
+    <li><b>Raqamli savodxonlikni oshirish.</b> Odamlarni soxtalik belgilarini payqashga va firibgarlar hiylasiga tushmaslikka o'rgatish.</li>
+  </ol>
+</div>
+
+<div class="card">
+  <h2>Ilova nimalarni qila oladi</h2>
+  <p><b>1. Vaziyat bo'yicha huquqiy yordam.</b> Nima bo'lganini tanlaysiz: yaqin insondan qo'ng'iroq yoki ovozli xabar, siz tasvirlangan video yoki surat, mashhur inson ishtirokidagi reklama, shubhali yangilik yoki g'alati havola. Ilova bir nechta savol beradi va qanday huquqbuzarliklar bo'lishi mumkinligini ko'rsatadi, masalan:</p>
+  <ul>
+    <li>firibgarlik — O'zR JK 168-moddasi;</li>
+    <li>tovlamachilik (shantaj) — O'zR JK 165-moddasi;</li>
+    <li>tuhmat — O'zR JK 139-moddasi;</li>
+    <li>yolg'on axborotni tarqatish — O'zR MJtK 202-2-moddasi;</li>
+    <li>shaxsga doir ma'lumotlarni qonunga xilof ravishda qayta ishlash, sun'iy intellekt kontentini belgilash talabini buzish, axborotdan qonunga xilof ravishda foydalanish.</li>
+  </ul>
+  <p>So'ngra harakat rejasi va IIBga arizaning tayyor matnini olasiz, uni nusxalash yoki yuklab olish mumkin.</p>
+  <p><b>2. Avtomatik tekshiruv.</b> Surat, video (3 ta kadr tekshiriladi) va ovozli xabarlarni deepfeyklarni aniqlovchi maxsus xizmat tahlil qiladi. Siz soxtalik ehtimolini va xulosa nimaga asoslanganini — qaysi tekshiruvlar eng kuchli signal berganini ko'rasiz.</p>
+  <p><b>3. Belgilar bo'yicha o'z-o'zini tekshirish.</b> Avtomatik tekshiruv mavjud bo'lmaganda soxtalikdan shubhalanish mumkin bo'lgan belgilar ro'yxati.</p>
+</div>
+
+<div class="card">
+  <h2>Avtomatik tekshiruv qanday ishlaydi</h2>
+  <ul>
+    <li>Surat va videodan olingan kadrlarni Reality Defender xizmati tekshiradi. Ovozni sozlamalarga qarab Reality Defender yoki Resemble AI tekshiradi.</li>
+    <li>Natija — bu ehtimollik, yakuniy xulosa emas. Xizmatlar xato qilishi mumkin, ayniqsa siqilgan fayllarda va ular kamroq o'qitilgan tillarda (masalan, o'zbek nutqida).</li>
+    <li>Sud uchun ekspertiza kerak. Ilova natijasi qaror qabul qilishga yordam beradi, lekin dalil hisoblanmaydi.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>Bizning tamoyillarimiz</h2>
+  <ul>
+    <li><b>Maxfiylik.</b> Ro'yxatdan o'tmasdan. Javoblar va ariza ma'lumotlari brauzeringizda qoladi. Tekshiruvga faqat o'zingiz tanlagan fayl yuboriladi.</li>
+    <li><b>Halollik.</b> Tekshiruvning cheklovlari haqida ochiq aytamiz va yuz foiz aniqlikni va'da qilmaymiz.</li>
+    <li><b>Soddalik.</b> Qisqa savollar, tushunarli qadamlar, izohsiz yuridik atamalar yo'q.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>Muhim</h2>
+  <p>Haqiqat ma'lumot beradi va yurist maslahatining o'rnini bosmaydi. Moddalar raqamlarini lex.uz saytidagi qonunlarning amaldagi tahriri bilan solishtiring.</p>
+  <p><b>Sizga tahdid qilishsa yoki shoshilinch yordam kerak bo'lsa — 102 ga qo'ng'iroq qiling.</b> Agar materialda bola tasvirlangan bo'lsa, uni hech kimga yubormang va darhol IIBga murojaat qiling.</p>
+</div>
+
+<div class="card">
+  <h2>Muallif haqida</h2>
+  <p>Loyiha Ibragimova Gozzal (Nukus shahri) tomonidan sun'iy intellekt bilan bog'liq jinoiy javobgarlik bo'yicha tadqiqot ishi doirasida yaratilgan.</p>
+  <h2 style="margin-top:14px">Rejalar</h2>
+  <ul>
+    <li>Android uchun mobil ilova (Google Play);</li>
+    <li>o'zbek va qoraqalpoq nutqida aniqlash aniqligini tekshirish;</li>
+    <li>yuridik matnlarni yurist, tarjimalarni esa ona tili sohiblari tomonidan tekshirish.</li>
+  </ul>
+  <h2 style="margin-top:14px">Bog'lanish</h2>
+  <p>Elektron pochta: <a href="mailto:e3940887@gmail.com">e3940887@gmail.com</a></p>
+  <p class="muted small">Versiya 0.4</p>
+</div>
+
+<a class="cta" data-keep-lang="/" data-start href="/?start=1&amp;lang=uz">Muammoga o'tish</a>
+</div><div data-l="qq">
+<div class="hero">
+  <h1>Haqiqat qosımshası haqqında</h1>
+  <p>Bul dipfeyk yamasa jasalma intellekt járdemindegi alayaqlıqqa dus kelgenler ushın biypul qosımsha: ol jasalmanı anıqlawǵa, qaysı huqıqlar buzılǵanın túsiniwge hám olardı nızam boyınsha qorǵawǵa járdem beredi.</p>
+</div>
+
+<div class="card">
+  <h2>Joybar ne ushın payda boldı</h2>
+  <p>Neyrotarmaqlar adamnıń júzi hám dawısın sonday jasalmalawdı úyrendi, jasalmanı kóz yamasa qulaq penen ajıratıw barǵan sayın qıyınlasıp atır. Bunnan alayaqlar paydalanadı:</p>
+  <ul>
+    <li>«tuwısqan atınan» qońıraw etip yamasa dawıslı xabar jiberip, tez arada aqsha awdarıwdı soraydı;</li>
+    <li>belgili adamlardıń jasalma videoları menen kazino hám «investiciya» reklamasın jaylastıradı;</li>
+    <li>haqıyqıy adamlar qatnasqan jasalma súwret hám videolar jasap, olar menen qorqıtadı;</li>
+    <li>«ámeldarlar» hám blogerler qatnasqan feyk jańalıqlardı tarqatadı;</li>
+    <li>siltemeler hám fayllar jiberip, olar arqalı telefon yamasa akkauntqa kiriw múmkinshiligin aladı.</li>
+  </ul>
+  <p>Jábirleniwshi kóbinese bul jasalma ma yamasa joq pa, nızam buzıldı ma, qayaqqa múrájáát etiw hám arzaǵa ne jazıw kerekligin bilmeydi. Haqiqat bul sorawlarǵa ápiwayı tilde hám basqıshpa-basqısh juwap beredi.</p>
+</div>
+
+<div class="card">
+  <h2>Joybardıń maqsetleri</h2>
+  <ol class="goals">
+    <li><b>Jasalmanı tez anıqlawǵa járdem beriw.</b> Súwret, video hám dawıslı xabarlardı avtomat tekseriw hám belgiler boyınsha óz-ózin tekseriw.</li>
+    <li><b>Huqıqlardı ápiwayı tilde túsindiriw.</b> Anıq jaǵdayda Ózbekstan nızamshılıǵınıń qaysı normaları buzılıwı múmkin ekenin kórsetiw.</li>
+    <li><b>Túsinikli háreket rejesin beriw.</b> Dálil retinde neni saqlaw, qayaqqa múrájáát etiw hám IIBǵa arzanı qalay dúziw.</li>
+    <li><b>Járdemdi hámme ushın qoljetimli etiw.</b> Biypul, dizimnen ótpey, orıs, ózbek hám qaraqalpaq tillerinde, iri shrift rejimi menen.</li>
+    <li><b>Cifrlı sawatlılıqtı arttırıw.</b> Adamlardı jasalmalıq belgilerin ańlawǵa hám alayaqlardıń hiylesine túspewge úyretiw.</li>
+  </ol>
+</div>
+
+<div class="card">
+  <h2>Qosımsha neler isley aladı</h2>
+  <p><b>1. Jaǵday boyınsha huqıqıy járdem.</b> Ne bolǵanın tańlaysız: jaqın adamnan qońıraw yamasa dawıslı xabar, siz súwretlengen video yamasa súwret, belgili adam qatnasqan reklama, gúmanlı jańalıq yamasa ádettegiden tıs siltewme. Qosımsha bir neshe soraw beredi hám qanday huqıqbuzarlıqlar bolıwı múmkin ekenin kórsetedi, mısalı:</p>
+  <ul>
+    <li>alayaqlıq — ÓzR JK 168-statyası;</li>
+    <li>qorqıtıp alıw (shantaj) — ÓzR JK 165-statyası;</li>
+    <li>jala jabıw — ÓzR JK 139-statyası;</li>
+    <li>jalǵan informaciyanı tarqatıw — ÓzR HJtK 202-2-statyası;</li>
+    <li>jeke maǵlıwmatlardı nızamsız qayta islew, jasalma intellekt kontentin belgilew talabın buzıw, informaciyaǵa nızamsız kiriw.</li>
+  </ul>
+  <p>Sońınan háreket rejesin hám IIBǵa arzanıń tayar tekstin alasız, onı kóshiriw yamasa júklep alıw múmkin.</p>
+  <p><b>2. Avtomat tekseriw.</b> Súwret, video (3 kadr tekseriledi) hám dawıslı xabarlardı dipfeyklerdi anıqlaytuǵın arnawlı xızmet analizleydi. Siz jasalma bolıw itimallıǵın hám juwmaq nege tiykarlanǵanın — qaysı tekseriwler eń kúshli signal bergenin kóresiz.</p>
+  <p><b>3. Belgiler boyınsha óz-ózin tekseriw.</b> Avtomat tekseriw bolmaǵanda jasalmalıqtan gúmanlanıwǵa bolatuǵın belgiler dizimi.</p>
+</div>
+
+<div class="card">
+  <h2>Avtomat tekseriw qalay isleydi</h2>
+  <ul>
+    <li>Súwret hám videodan alınǵan kadrlardı Reality Defender xızmeti tekseredi. Dawıstı sazlawlarǵa qarap Reality Defender yamasa Resemble AI tekseredi.</li>
+    <li>Nátiyje — bul itimallıq, aqırǵı juwmaq emes. Xızmetler qátelesiwi múmkin, ásirese qısılǵan fayllarda hám olar azıraq oqıtılǵan tillerde (mısalı, ózbek sóylewinde).</li>
+    <li>Sud ushın ekspertiza kerek. Qosımsha nátiyjesi sheshim qabıllawǵa járdem beredi, biraq dálil bolıp esaplanbaydı.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>Bizdiń principlerimiz</h2>
+  <ul>
+    <li><b>Qupıyalılıq.</b> Dizimnen ótpey. Juwaplar hám arza maǵlıwmatları brauzerińizde qaladı. Tekseriwge tek ózińiz tańlaǵan fayl jiberiledi.</li>
+    <li><b>Hadallıq.</b> Tekseriwdiń sheklewleri haqqında ashıq aytamız hám júz procent anıqlıqtı wáde etpeymiz.</li>
+    <li><b>Ápiwayılıq.</b> Qısqa sorawlar, túsinikli qádemler, túsindiriwsiz yuridikalıq terminler joq.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>Áhmiyetli</h2>
+  <p>Haqiqat maǵlıwmat beredi hám yurist keńesiniń ornın baspaydı. Statyalar nomerlerin lex.uz saytındaǵı nızamlardıń ámeldegi redakciyası menen salıstırıń.</p>
+  <p><b>Sizge qáwip tuwdırsa yamasa shuǵıl járdem kerek bolsa — 102 ge qońıraw etiń.</b> Eger materialda bala súwretlengen bolsa, onı hesh kimge jibermeń hám dárhal IIBǵa múrájáát etiń.</p>
+</div>
+
+<div class="card">
+  <h2>Avtor haqqında</h2>
+  <p>Joybar Ibragimova Gozzal (Nókis qalası) tárepinen jasalma intellekt penen baylanıslı jınayıy juwapkershilik boyınsha izertlew jumısı sheńberinde jaratılǵan.</p>
+  <h2 style="margin-top:14px">Rejeler</h2>
+  <ul>
+    <li>Android ushın mobil qosımsha (Google Play);</li>
+    <li>ózbek hám qaraqalpaq sóylewinde anıqlaw anıqlıǵın tekseriw;</li>
+    <li>yuridikalıq tekstlerdi yurist, awdarmalardı bolsa ana tili iyeleri tárepinen tekseriw.</li>
+  </ul>
+  <h2 style="margin-top:14px">Baylanıs</h2>
+  <p>Elektron pochta: <a href="mailto:e3940887@gmail.com">e3940887@gmail.com</a></p>
+  <p class="muted small">Versiya 0.4</p>
+</div>
+
+<a class="cta" data-keep-lang="/" data-start href="/?start=1&amp;lang=qq">Mashqalaǵa ótiw</a>
+</div>
+  <nav class="foot small"><div data-l="ru"><a data-keep-lang="/" href="/?lang=ru">В приложение</a><a data-keep-lang="/privacy.html" href="/privacy.html?lang=ru">Политика конфиденциальности</a></div><div data-l="uz"><a data-keep-lang="/" href="/?lang=uz">Ilovaga</a><a data-keep-lang="/privacy.html" href="/privacy.html?lang=uz">Maxfiylik siyosati</a></div><div data-l="qq"><a data-keep-lang="/" href="/?lang=qq">Qosımshaǵa</a><a data-keep-lang="/privacy.html" href="/privacy.html?lang=qq">Qupıyalılıq siyasatı</a></div></nav>
+</main>
+<script>
+(function(){
+  var T = {"ru": "О приложении — Haqiqat", "uz": "Ilova haqida — Haqiqat", "qq": "Qosımsha haqqında — Haqiqat"};
+  var allowed = ['ru','uz','qq'];
+  function pick(){
+    try { var q = new URLSearchParams(location.search).get('lang'); if (allowed.indexOf(q) >= 0) return q; } catch(e){}
+    try { var p = JSON.parse(localStorage.getItem('haqiqat-prefs') || '{}'); if (allowed.indexOf(p.lang) >= 0) return p.lang; } catch(e){}
+    return 'ru';
+  }
+  function set(l){
+    document.documentElement.setAttribute('data-lang', l);
+    document.documentElement.lang = l === 'qq' ? 'kaa' : l;
+    document.title = T[l];
+    var b = document.querySelectorAll('.langs button');
+    for (var i = 0; i < b.length; i++) b[i].setAttribute('aria-pressed', b[i].getAttribute('data-set') === l ? 'true' : 'false');
+    var a = document.querySelectorAll('a[data-keep-lang]');
+    for (var j = 0; j < a.length; j++) a[j].href = a[j].getAttribute('data-keep-lang') + (a[j].hasAttribute('data-start') ? '?start=1&lang=' : '?lang=') + l;
+    try { var p = JSON.parse(localStorage.getItem('haqiqat-prefs') || '{}'); p.lang = l; localStorage.setItem('haqiqat-prefs', JSON.stringify(p)); } catch(e){}
+    try { history.replaceState(null, '', location.pathname + '?lang=' + l); } catch(e){}
+  }
+  document.addEventListener('click', function(e){ var b = e.target.closest('[data-set]'); if (b) set(b.getAttribute('data-set')); });
+  set(pick());
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(function(){});
+})();
+</script>
+</body>
+</html>
