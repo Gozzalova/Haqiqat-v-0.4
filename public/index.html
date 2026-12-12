@@ -188,7 +188,7 @@ ru: {
   where:'2. Куда обращаться',
   whereList:[['ОВД (полиция)','102'],['Ваш банк','номер на карте'],['Платформа, где размещён материал','кнопка «Пожаловаться»']],
   stmtTitle:'3. Заявление в ОВД', stmtSub:'Заполните поля — мы составим текст заявления. Данные никуда не отправляются.',
-  fName:'Ф. И. О. (от кого — например, «Ивановой Анны»)', fAddr:'Адрес', fPhone:'Телефон', fDistrict:'Район / город (для шапки заявления)', fDate:'Дата события', fDesc:'Что произошло (своими словами)',
+  fName:'Ф. И. О. (от кого — например, «Абдулаева Абдурахмана»)', fAddr:'Адрес', fPhone:'Телефон', fDistrict:'Район / город (для шапки — например, «г. Нукуса» или «Чимбайского района»)', fDate:'Дата события', fDesc:'Что произошло (своими словами)',
   makeStmt:'Составить заявление', copy:'Скопировать', download:'Скачать .txt', copied:'Текст скопирован',
   newCase:'Новая ситуация',
   scTitle:'Самопроверка', scSub:'Отметьте, что вы заметили. Это не замена экспертизе, но помогает принять решение.',
@@ -200,9 +200,11 @@ ru: {
   settings:'Крупный шрифт',
   privacy:'Ответы на вопросы и данные заявления остаются в вашем браузере. На сервер уходит только файл, который вы сами отправили на проверку.',
   qqNote:'Qaraqalpaq tilindegi awdarma tayarlanbaqta. Házirshe ózbek tilindegi variant kórsetilgen.',
-  stmt:(d)=>`Начальнику ОВД ${d.district||'[район / город]'}
-от ${d.name||'[Ф. И. О.]'},
+  stNone:'[укажите]', stEvNone:'[перечислите материалы]',
+  stmt:(d)=>`Начальнику ОВД ${d.district||'[района / города]'}
+от гр. ${d.name||'[Ф. И. О.]'},
 проживающего(ей) по адресу: ${d.addr||'[адрес]'},
+паспорт: серия ______ № ______________,
 тел.: ${d.phone||'[телефон]'}
 
 ЗАЯВЛЕНИЕ
@@ -214,10 +216,12 @@ ${d.desc||'[опишите, что произошло: кто связался, 
 Полагаю, что в действиях неустановленных лиц могут усматриваться признаки следующих правонарушений:
 ${d.viol}
 
-Прошу провести проверку по данному факту и привлечь виновных лиц к ответственности.
+Прошу провести проверку по данному факту, при наличии оснований возбудить уголовное дело и привлечь виновных лиц к ответственности.
 
 Прилагаю:
 ${d.ev}
+
+Об уголовной ответственности за заведомо ложное сообщение о преступлении (ст. 237 УК Республики Узбекистан) предупреждён(а).
 
 Дата: ____________          Подпись: ____________`
 },
@@ -294,7 +298,7 @@ uz: {
   where:'2. Qayerga murojaat qilish kerak',
   whereList:[['IIB (militsiya)','102'],['Bankingiz','kartadagi raqam'],['Material joylashgan platforma','«Shikoyat qilish» tugmasi']],
   stmtTitle:'3. IIBga ariza', stmtSub:'Maydonlarni to\'ldiring — ariza matnini tuzib beramiz. Ma\'lumotlar hech qayerga yuborilmaydi.',
-  fName:'F. I. Sh.', fAddr:'Manzil', fPhone:'Telefon', fDistrict:'Tuman / shahar (ariza sarlavhasi uchun)', fDate:'Voqea sanasi', fDesc:'Nima yuz berdi (o\'z so\'zlaringiz bilan)',
+  fName:'F. I. Sh. (masalan, «Abdulayev Abdurahmon»)', fAddr:'Manzil', fPhone:'Telefon', fDistrict:'Tuman / shahar (sarlavha uchun — masalan, «Nukus shahar» yoki «Chimboy tumani»)', fDate:'Voqea sanasi', fDesc:'Nima yuz berdi (o\'z so\'zlaringiz bilan)',
   makeStmt:'Ariza tuzish', copy:'Nusxa olish', download:'.txt yuklab olish', copied:'Matn nusxalandi',
   newCase:'Yangi vaziyat',
   scTitle:'O\'zini tekshirish', scSub:'Nimani sezganingizni belgilang. Bu ekspertizaning o\'rnini bosmaydi, lekin qaror qabul qilishga yordam beradi.',
@@ -306,9 +310,11 @@ uz: {
   settings:'Katta shrift',
   privacy:'Savollarga javoblar va ariza ma\'lumotlari brauzeringizda qoladi. Serverga faqat siz tekshirish uchun yuborgan fayl ketadi.',
   qqNote:'',
+  stNone:'[ko\'rsating]', stEvNone:'[materiallarni sanab o\'ting]',
   stmt:(d)=>`${d.district||'[tuman / shahar]'} IIB boshlig'iga
 ${d.addr||'[manzil]'} manzilida yashovchi
-${d.name||'[F. I. Sh.]'} tomonidan,
+fuqaro ${d.name||'[F. I. Sh.]'}dan,
+pasport: seriya ______ № ______________,
 tel.: ${d.phone||'[telefon]'}
 
 ARIZA
@@ -320,10 +326,12 @@ ${d.desc||'[nima yuz berganini yozing: kim bog\'landi, nima talab qilindi, siz n
 Noma'lum shaxslarning harakatlarida quyidagi huquqbuzarliklar alomatlari bo'lishi mumkin deb hisoblayman:
 ${d.viol}
 
-Ushbu holat yuzasidan tekshiruv o'tkazishingizni va aybdorlarni javobgarlikka tortishingizni so'rayman.
+Ushbu holat yuzasidan tekshiruv o'tkazishingizni, asoslar mavjud bo'lsa, jinoyat ishi qo'zg'atishingizni va aybdorlarni javobgarlikka tortishingizni so'rayman.
 
 Ilova qilinadi:
 ${d.ev}
+
+Jinoyat to'g'risida bila turib yolg'on xabar berganlik uchun jinoiy javobgarlik (O'zbekiston Respublikasi JK 237-moddasi) haqida ogohlantirildim.
 
 Sana: ____________          Imzo: ____________`
 },
@@ -400,7 +408,7 @@ qq: {
   where:'2. Qay jerge múráját etiw kerek',
   whereList:[['IIB (miliciya)','102'],['Bankińiz','kartadaǵı nomer'],['Material jaylasqan platforma','«Shaǵım etiw» túymesi']],
   stmtTitle:'3. IIBke arza', stmtSub:'Maydanlardı toltırıń — arza tekstin dúzip beremiz. Maǵlıwmatlar hesh jerge jiberilmeydi.',
-  fName:'F. A. Á.', fAddr:'Mánzil', fPhone:'Telefon', fDistrict:'Rayon / qala (arza basqı bólimi ushın)', fDate:'Waqıya sánesi', fDesc:'Ne bolǵanı (óz sózlerińiz benen)',
+  fName:'F. A. Á. (mısalı, «Abdulaev Abdiraxman»)', fAddr:'Mánzil', fPhone:'Telefon', fDistrict:'Rayon / qala (basqı bólim ushın — mısalı, «Nókis qalası» yamasa «Shımbay rayonı»)', fDate:'Waqıya sánesi', fDesc:'Ne bolǵanı (óz sózlerińiz benen)',
   makeStmt:'Arza dúziw', copy:'Kóshirip alıw', download:'.txt júklep alıw', copied:'Tekst kóshirildi',
   newCase:'Jańa jaǵday',
   scTitle:'Ózin-ózi tekseriw', scSub:'Neni sezgenińizdi belgileń. Bul ekspertizanıń ornın baspaydı, biraq qarar qabıllawǵa járdem beredi.',
@@ -412,9 +420,11 @@ qq: {
   settings:'Úlken shrift',
   privacy:'Sorawlarǵa juwaplar hám arza maǵlıwmatları brauzerińizde qaladı. Serverge tek siz tekseriw ushın jibergen fayl ketedi.',
   qqNote:'',
+  stNone:'[kórsetiń]', stEvNone:'[materiallardı sanap ótiń]',
   stmt:(d)=>`${d.district||'[rayon / qala]'} IIB baslıǵına
 ${d.addr||'[mánzil]'} mánzilinde jasawshı
-${d.name||'[F. A. Á.]'} tárepinen,
+puqara ${d.name||'[F. A. Á.]'} tárepinen,
+pasport: seriya ______ № ______________,
 tel.: ${d.phone||'[telefon]'}
 
 ARZA
@@ -426,10 +436,12 @@ ${d.desc||'[ne bolǵanın jazıń: kim baylanıstı, ne talap etildi, siz ne ist
 Belgisiz shaxslardıń háreketlerinde tómendegi huqıqbuzarlıqlar belgileri bolıwı múmkin dep esaplayman:
 ${d.viol}
 
-Usı jaǵday boyınsha tekseriw ótkeriwińizdi hám ayıplılardı juwapkerlikke tartıwıńızdı soraymán.
+Usı jaǵday boyınsha tekseriw ótkeriwińizdi, tiykarlar bolsa, jınayat isin qozǵawıńızdı hám ayıplılardı juwapkerlikke tartıwıńızdı soraymán.
 
 Qosımsha etiledi:
 ${d.ev}
+
+Jınayat haqqında bile tura jalǵan xabar bergenlik ushın jınayıy juwapkershilik (Ózbekstan Respublikası JK 237-statyası) haqqında eskertildim.
 
 Sáne: ____________          Qol: ____________`
 }
@@ -570,8 +582,8 @@ function buildStmt(){
   const d = Object.assign({}, S.form);
   if (d.date) { const p = d.date.split('-'); if (p.length === 3) d.date = p[2] + '.' + p[1] + '.' + p[0]; }
   d.sit = x.sit[S.sit][0].toLowerCase() + ' (' + x.sit[S.sit][1].toLowerCase() + ')';
-  d.viol = v.length ? v.map(k => '— ' + x.viol[k][0] + ' (' + x.viol[k][1] + ')').join('\n') : '— [укажите]';
-  d.ev = evs.length ? evs.map((e, i) => (i + 1) + '. ' + e).join('\n') : '1. [перечислите материалы]';
+  d.viol = v.length ? v.map(k => '— ' + x.viol[k][0] + ' (' + x.viol[k][1] + ')').join('\n') : '— ' + x.stNone;
+  d.ev = evs.length ? evs.map((e, i) => (i + 1) + '. ' + e).join('\n') : '1. ' + x.stEvNone;
   return x.stmt(d);
 }
 function stmtBlock(){
