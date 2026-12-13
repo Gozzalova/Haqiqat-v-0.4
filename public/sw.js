@@ -1,6 +1,6 @@
 // Сервис-воркер Haqiqat: позволяет открывать приложение без интернета.
 // Правовая помощь, самопроверка и страницы работают офлайн; проверка файлов требует интернета.
-const CACHE = 'haqiqat-v5';
+const CACHE = 'haqiqat-v6';
 const SHELL = ['/', '/index.html', '/about.html', '/privacy.html', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png'];
 
 self.addEventListener('install', (e) => {

@@ -129,7 +129,7 @@ ru: {
   aResAud:{AUTHENTIC:['Похоже на живой голос','green'],FAKE:['Похоже на голос, созданный нейросетью','red'],NOT_APPLICABLE:['Эту запись не удалось оценить (например, в ней нет речи)','orange']},
   aNoteAud:'Это вероятностная оценка, а не окончательный вывод. Даже если голос похож на настоящий, а у вас просят деньги, перезвоните человеку сами по известному вам номеру.',
   aFrameProg:'Проверяем кадр {i} из {n}…', aFrames:'Результаты по кадрам', aFrame:'Кадр', aVideoScore:'наибольшая вероятность подделки среди кадров',
-  aCode:'Код доступа (если вам его дали)', aCheck:'Проверить', aChecking:'Проверяем… обычно это занимает до минуты.',
+  aCheck:'Проверить', aChecking:'Проверяем… обычно это занимает до минуты.',
   aScore:'вероятность подделки по оценке сервиса',
   aWhy:'На чём основан вывод', aWhyMore:'Показаны 3 самые сильные из {n} проверок.', aWhyTop:'Сильнее всего сработали:', aWhyNone:'Ни одна из проверок не нашла явных признаков подделки.', aWhyFrame:'Показаны детали для кадра {i} — самого подозрительного.', aWhyNote:'Сервис сообщает, какие виды проверок сработали и насколько уверенно. Он не указывает конкретные места в фото или записи.',
   aArea:{face:'по лицу',full:'по всему изображению'},
@@ -239,7 +239,7 @@ uz: {
   aResAud:{AUTHENTIC:['Jonli ovozga o\'xshaydi','green'],FAKE:['Neyrotarmoq yaratgan ovozga o\'xshaydi','red'],NOT_APPLICABLE:['Bu yozuvni baholab bo\'lmadi (masalan, unda nutq yo\'q)','orange']},
   aNoteAud:'Bu ehtimoliy baho, yakuniy xulosa emas. Ovoz haqiqiyga o\'xshasa ham, sizdan pul so\'ralayotgan bo\'lsa, odamga o\'zingiz biladigan raqam orqali qayta qo\'ng\'iroq qiling.',
   aFrameProg:'{n} ta kadrdan {i}-kadr tekshirilmoqda…', aFrames:'Kadrlar bo\'yicha natijalar', aFrame:'Kadr', aVideoScore:'kadrlar orasidagi eng yuqori soxtalik ehtimoli',
-  aCode:'Kirish kodi (agar sizga berilgan bo\'lsa)', aCheck:'Tekshirish', aChecking:'Tekshirilmoqda… odatda bir daqiqagacha vaqt oladi.',
+  aCheck:'Tekshirish', aChecking:'Tekshirilmoqda… odatda bir daqiqagacha vaqt oladi.',
   aScore:'xizmat bahosiga ko\'ra soxtalik ehtimoli',
   aWhy:'Xulosa nimaga asoslangan', aWhyMore:'{n} ta tekshiruvdan eng kuchli 3 tasi ko\'rsatilgan.', aWhyTop:'Eng kuchli signal bergan tekshiruvlar:', aWhyNone:'Hech bir tekshiruv soxtalikning aniq belgilarini topmadi.', aWhyFrame:'{i}-kadr — eng shubhali kadr tafsilotlari ko\'rsatilgan.', aWhyNote:'Xizmat qaysi turdagi tekshiruvlar qanchalik ishonch bilan ishlaganini aytadi. U fayldagi aniq joylarni ko\'rsatmaydi.',
   aArea:{face:'yuz bo\'yicha',full:'butun tasvir bo\'yicha'},
@@ -349,7 +349,7 @@ qq: {
   aResAud:{AUTHENTIC:['Tiri dawısqa uqsaydı','green'],FAKE:['Neyrotarmaq jasaǵan dawısqa uqsaydı','red'],NOT_APPLICABLE:['Bul jazbanı bahalaw múmkin bolmadı (mısalı, onda sóylew joq)','orange']},
   aNoteAud:'Bul itimallıq bahası, aqırǵı juwmaq emes. Dawıs haqıyqıyǵa uqsasa da, sizden aqsha sorap atırǵan bolsa, adamǵa ózińiz biletuǵın nomer arqalı qaytadan qońıraw etiń.',
   aFrameProg:'{n} kadrdan {i}-kadr tekserilip atır…', aFrames:'Kadrlar boyınsha nátiyjeler', aFrame:'Kadr', aVideoScore:'kadrlar arasındaǵı eń joqarı jasalma bolıw itimallıǵı',
-  aCode:'Kiriw kodı (eger sizge berilgen bolsa)', aCheck:'Tekseriw', aChecking:'Tekserilip atır… ádette bir minutqa shekem waqıt aladı.',
+  aCheck:'Tekseriw', aChecking:'Tekserilip atır… ádette bir minutqa shekem waqıt aladı.',
   aScore:'xızmet bahası boyınsha jasalma bolıw itimallıǵı',
   aWhy:'Juwmaq nege tiykarlanǵan', aWhyMore:'{n} tekseriwden eń kúshli 3 ewi kórsetilgen.', aWhyTop:'Eń kúshli signal bergen tekseriwler:', aWhyNone:'Hesh bir tekseriw jasalmalıqtıń anıq belgilerin tappadı.', aWhyFrame:'{i}-kadr — eń gúmanlı kadrdıń tolıq maǵlıwmatı kórsetilgen.', aWhyNote:'Xızmet qaysı túrdegi tekseriwler qanshelli isenim menen islegenin aytadı. Ol fayldaǵı anıq orınlardı kórsetpeydi.',
   aArea:{face:'júz boyınsha',full:'pútkil súwret boyınsha'},
@@ -455,8 +455,7 @@ const QSET = {
   link:['install','paid','money']
 };
 
-const S = { lang:'ru', screen:'home', sit:null, ans:{}, ev:{}, form:{}, signs:{}, stmt:'', auto:{ c1:false, c2:false, file:null, url:'', kind:'', st:'idle', status:'', score:null, err:'', code:'', prog:'', frames:[], models:[], whyFrame:0, dur:null, source:null, chunks:null, provider:'' }, cfg:{ audio:null } };
-try { S.auto.code = sessionStorage.getItem('haqiqat-code') || ''; } catch(e){}
+const S = { lang:'ru', screen:'home', sit:null, ans:{}, ev:{}, form:{}, signs:{}, stmt:'', auto:{ c1:false, c2:false, file:null, url:'', kind:'', st:'idle', status:'', score:null, err:'', prog:'', frames:[], models:[], whyFrame:0, dur:null, source:null, chunks:null, provider:'' }, cfg:{ audio:null } };
 try { const saved = JSON.parse(localStorage.getItem('haqiqat-prefs')||'{}'); if (saved.lang && T[saved.lang]) S.lang = saved.lang; if (saved.qq) S.lang = 'qq'; if (saved.big) document.body.classList.add('big'); } catch(e){}
 try { const ql = new URLSearchParams(location.search).get('lang'); if (ql && T[ql]) S.lang = ql; } catch(e){}
 const savePrefs = () => { try { localStorage.setItem('haqiqat-prefs', JSON.stringify({lang:S.lang, big:document.body.classList.contains('big')})); } catch(e){} };
@@ -656,7 +655,6 @@ function auto(){
       <p class="small muted">${x.aFormats}</p>
       ${A.kind === 'video' ? `<div class="alert orange small">${x.aVideoNote}</div>` : ''}
       ${A.kind === 'audio' ? `<div class="alert orange small">${S.cfg.audio === 'resemble' ? x.aAudioNoteRs : x.aAudioNote}${A.dur ? '<br><b>' + x.aAudioDur.replace('{d}', fmtDur(A.dur)) + '</b>' : ''}</div>` : ''}
-      <label class="field">${x.aCode}<input type="text" id="acode" inputmode="numeric" autocomplete="off" value="${esc(A.code)}"></label>
       ${A.err ? `<div class="alert orange" role="alert">${A.err}</div>` : ''}
       <button class="btn" data-act="check" ${ready?'':'disabled'}>${x.aCheck}</button>`;
   }
@@ -826,7 +824,6 @@ async function runCheck(){
   if (!(A.c1 && A.c2 && A.file)) return;
   A.err = ''; A.prog = ''; A.frames = []; A.st = 'busy'; render(true);
   const headers = { 'Content-Type': 'application/json' };
-  if (A.code) headers['x-access-code'] = A.code;
   try {
     if (A.kind === 'video') {
       const frames = await extractFrames(A.file, [0.15, 0.5, 0.85]).catch(() => { throw fail_('video'); });
@@ -908,7 +905,7 @@ app.addEventListener('change', (e) => {
   if (el.dataset.ev !== undefined){ S.ev[el.dataset.ev] = el.checked; render(); return; }
   if (el.dataset.sign !== undefined){ S.signs[el.dataset.sign] = el.checked; render(); return; }
 });
-app.addEventListener('input', (e) => { const el = e.target; if (el.dataset.f) S.form[el.dataset.f] = el.value; if (el.id === 'acode'){ S.auto.code = el.value.trim(); try { sessionStorage.setItem('haqiqat-code', S.auto.code); } catch(err){} } });
+app.addEventListener('input', (e) => { const el = e.target; if (el.dataset.f) S.form[el.dataset.f] = el.value; });
 
 render();
 // Узнаём, какой сервис проверяет голос (Reality Defender или Resemble AI).

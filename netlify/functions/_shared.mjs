@@ -21,12 +21,8 @@ export function getResembleKey() {
   return process.env.RESEMBLE_API_KEY || "";
 }
 
-// Необязательный код доступа: если в Netlify задана переменная APP_ACCESS_CODE,
-// проверка работает только у тех, кто ввёл этот код (например, у ваших тестировщиков).
-export function checkAccess(req) {
-  const need = process.env.APP_ACCESS_CODE || "";
-  if (!need) return null;
-  const got = req.headers.get("x-access-code") || "";
-  if (got !== need) return json(401, { error: "need_code" });
+// Код доступа отключён: проверка открыта для всех.
+// Функция оставлена, чтобы не менять остальные файлы.
+export function checkAccess() {
   return null;
 }
